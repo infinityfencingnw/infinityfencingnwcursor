@@ -1,5 +1,5 @@
 import { AugerMachine, ConcreteTruck, Dog, Flatbed, Homeowner, Star, Worker, YardSign } from "./actors";
-import { Clouds, Ground, House, Mountains, SkyDefs, Street, Trees } from "./backdrop";
+import { Birds, Clouds, Ferry, FrontPlants, Ground, House, Mist, Mountains, NearShore, Ridges, Sky, SkyDefs, Smoke, Street, Trees, Water } from "./backdrop";
 import {
   BAY,
   FENCE_BASE,
@@ -45,11 +45,12 @@ export function sceneFocus(p: number) {
   return lerp(POSTS[6], 1080, easeOut(seg(p, STAGES.happy[0], STAGES.happy[0] + 0.06)));
 }
 
-export function FenceScene({ p }: { p: number }) {
+/** `p` is build progress (0..1); `t` is elapsed seconds and drives ambient motion. */
+export function FenceScene({ p, t }: { p: number; t: number }) {
   const auger = augerState(p);
   const happy = seg(p, STAGES.happy[0], STAGES.happy[1]);
   const cleanup = 1 - seg(happy, 0, 0.25);
-  const spin = p * 9000;
+  const spin = t * 600;
   const truckX = concreteTruckX(p);
   const tPosts = postsT(p);
   const landed = POSTS.filter((_, k) => postDrop(p, k) > 0).length;
@@ -66,20 +67,25 @@ export function FenceScene({ p }: { p: number }) {
       ? POSTS[0] + BAY / 2 + Math.min(5, railsT / 0.15) * BAY + 30
       : POSTS[0] + Math.min(1, picketsT / 0.95) * (POSTS[6] - POSTS[0]) + 40;
 
-  const homeX = lerp(1700, 1090, easeOut(seg(happy, 0.1, 0.5)));
-  const wave = happy > 0.45 ? -20 + Math.sin(p * 900) * 28 : 0;
-  const dogX = lerp(-120, 900, easeOut(seg(happy, 0.15, 0.55)));
-  const dogHop = happy > 0.1 ? Math.abs(Math.sin(p * 700)) * 14 : 0;
+  const homeX = lerp(2000, 1090, easeOut(seg(happy, 0.1, 0.5)));
+  const wave = happy > 0.45 ? -20 + Math.sin(t * 9) * 28 : 0;
+  const dogX = lerp(-500, 900, easeOut(seg(happy, 0.15, 0.55)));
+  const dogHop = happy > 0.1 ? Math.abs(Math.sin(t * 8)) * 14 : 0;
 
   return (
     <>
       <SkyDefs />
-      <rect width={1600} height={900} fill="url(#fs-sky)" />
-      <circle cx={560} cy={300 - happy * 30} r={110 + happy * 40} fill="url(#fs-sun)" />
-      <circle cx={560} cy={300 - happy * 30} r={40} fill="#fff1b0" />
-      <Clouds offset={p * 420} />
+      <Sky glow={happy} />
+      <Clouds offset={t * 9} />
+      <Birds t={t} />
       <Mountains />
+      <Ridges />
+      <Water t={t} />
+      <Ferry t={t} />
+      <Mist t={t} />
+      <NearShore />
       <Trees />
+      <Smoke t={t} />
       <House />
       <Ground />
 
@@ -167,16 +173,17 @@ export function FenceScene({ p }: { p: number }) {
       )}
 
       <AugerMachine x={auger.x} drill={auger.drill} spin={spin} />
-      <Worker x={workerX} swing={-25 + Math.sin(p * 1400) * 35} opacity={workerOpacity} />
+      <Worker x={workerX} swing={-25 + Math.sin(t * 14) * 35} opacity={workerOpacity} />
 
       {happy > 0 && (
         <>
           <YardSign rise={easeOut(seg(happy, 0.3, 0.45))} />
-          <Dog x={dogX} hop={dogHop} wag={Math.sin(p * 1600) * 28} />
+          <Dog x={dogX} hop={dogHop} wag={Math.sin(t * 22) * 28} />
           <Homeowner x={homeX} wave={wave} />
         </>
       )}
 
+      <FrontPlants />
       <Street />
       <Flatbed x={flatbedX(p)} remaining={Math.max(0, POSTS.length - landed)} />
 
@@ -196,7 +203,7 @@ export function FenceScene({ p }: { p: number }) {
         </g>
       )}
 
-      <rect width={1600} height={900} fill="url(#fs-golden)" opacity={0.35 * seg(happy, 0, 0.5)} style={{ mixBlendMode: "soft-light" }} />
+      <rect x={-800} width={3200} height={900} fill="url(#fs-golden)" opacity={0.35 * seg(happy, 0, 0.5)} style={{ mixBlendMode: "soft-light" }} />
     </>
   );
 }

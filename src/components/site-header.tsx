@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { MenuIcon, PhoneIcon } from "lucide-react";
+import { MenuIcon, MessageSquareIcon, PhoneIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -31,8 +31,8 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {nav.map((item) => {
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {nav.filter((item) => item.href !== "/contact").map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
@@ -53,18 +53,20 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={site.phone.href}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "h-10 bg-cedar px-4 text-white hover:bg-cedar/90",
-            )}
+            className={cn(buttonVariants({ size: "lg" }), "hidden h-10 bg-cedar px-4 text-white hover:bg-cedar/90 sm:inline-flex")}
           >
             <PhoneIcon aria-hidden />
-            <span className="hidden sm:inline">{site.phone.display}</span>
-            <span className="sm:hidden">Call</span>
+            {site.phone.display}
           </a>
+          <Link
+            href="/contact"
+            className={cn(buttonVariants({ size: "lg" }), "hidden h-10 bg-forest px-4 text-white hover:bg-forest/90 lg:inline-flex")}
+          >
+            <MessageSquareIcon aria-hidden /> Contact us
+          </Link>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
-              className={cn(buttonVariants({ variant: "outline", size: "icon-lg" }), "size-10 md:hidden")}
+              className={cn(buttonVariants({ variant: "outline", size: "icon-lg" }), "size-11 lg:hidden")}
               aria-label="Open menu"
             >
               <MenuIcon />

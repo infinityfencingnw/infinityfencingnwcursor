@@ -123,7 +123,7 @@ export function ContactForm({ defaultType = "" }: { defaultType?: string }) {
           id="cf-type"
           name="projectType"
           defaultValue={defaultType || "Not sure yet"}
-          className="h-11 rounded-lg border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-11 rounded-lg border border-input bg-transparent px-3 text-base outline-none md:text-sm focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {projectTypes.map((t) => (
             <option key={t}>{t}</option>
@@ -155,7 +155,7 @@ export function ContactForm({ defaultType = "" }: { defaultType?: string }) {
           </a>
           .
         </p>
-        <Button type="submit" size="lg" disabled={status === "sending"} className="h-11 bg-cedar px-6 text-base text-white hover:bg-cedar/90">
+        <Button type="submit" size="lg" disabled={status === "sending"} className="h-12 w-full bg-cedar px-6 text-base text-white hover:bg-cedar/90 sm:h-11 sm:w-auto">
           {status === "sending" ? <Loader2Icon className="animate-spin" aria-hidden /> : <SendIcon aria-hidden />}
           {status === "sending" ? "Sending…" : "Request my estimate"}
         </Button>

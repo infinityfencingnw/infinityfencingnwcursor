@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon, ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
-import { FenceStory } from "@/components/fence-story/fence-story";
+import { buildSteps } from "@/components/fence-story/steps";
+import { HomeHero } from "@/components/home-hero";
 import { JsonLd } from "@/components/json-ld";
+import { QuickEstimate } from "@/components/quick-estimate";
 import { EstimateCta, FaqList, PhotoGrid, SectionHeading, ServicesGrid, TrustBar } from "@/components/sections";
 import { buttonVariants } from "@/components/ui/button";
 import { areas } from "@/lib/areas";
@@ -33,7 +35,8 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={faqSchema(generalFaqs)} />
-      <FenceStory />
+      <HomeHero />
+      <QuickEstimate />
       <TrustBar />
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
@@ -94,8 +97,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:items-center">
+      <section aria-labelledby="process-heading" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+        <div className="max-w-2xl">
+          <p className="mb-2 text-xs font-bold tracking-[0.2em] text-cedar uppercase">Our process</p>
+          <h2 id="process-heading" className="text-3xl font-black text-forest-deep sm:text-4xl">
+            How we build your fence
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            The same six steps you see in the animation above, done right on every job from Hansville to Port Orchard.
+          </p>
+        </div>
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {buildSteps.map((s, i) => (
+            <li key={s.title} className="rounded-2xl border bg-card p-5 sm:p-6">
+              <span className="font-heading text-sm font-black tracking-widest text-cedar">
+                STEP {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-1 text-xl font-extrabold text-forest-deep">{s.title}</h3>
+              <p className="mt-1.5 text-muted-foreground">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-secondary/50">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[2fr_3fr] lg:items-center">
           <SectionHeading eyebrow="Our specialty" title="Traditional wood fencing on lifetime 🤘 metal posts">
             <p>
               Enjoy the classic beauty of wood fencing reinforced with lifetime metal posts for superior strength and

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, CalculatorIcon, MedalIcon, PhoneIcon, ShieldCheckIcon, StarIcon, WrenchIcon } from "lucide-react";
+import { ArrowRightIcon, CalculatorIcon, MedalIcon, MessageSquareIcon, PhoneIcon, ShieldCheckIcon, StarIcon, WrenchIcon } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -135,7 +135,7 @@ export function EstimateCta() {
           <p className="mt-3 text-lg text-white/90">
             Get an instant price estimate for your fence project. No appointment needed!
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
             <Link href="/estimate" className={cn(buttonVariants({ size: "lg" }), "h-12 bg-forest-deep px-6 text-base text-white hover:bg-forest-deep/90")}>
               <CalculatorIcon aria-hidden /> Get my instant fence estimate
             </Link>
@@ -224,13 +224,16 @@ export function PageHero({
 
 export function ContactStrip() {
   return (
-    <div className="flex flex-wrap gap-3">
-      <a href={site.phone.href} className={cn(buttonVariants({ size: "lg" }), "h-11 bg-cedar px-5 text-base text-white hover:bg-cedar/90")}>
-        <PhoneIcon aria-hidden /> Call {site.phone.display}
-      </a>
-      <Link href="/estimate" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5 text-base")}>
-        <CalculatorIcon aria-hidden /> Instant estimate
+    <div className="grid gap-3 sm:flex sm:flex-wrap">
+      <Link href="/estimate" className={cn(buttonVariants({ size: "lg" }), "h-12 bg-cedar px-5 text-base font-bold text-white hover:bg-cedar/90")}>
+        <CalculatorIcon aria-hidden /> Get my instant estimate
       </Link>
+      <Link href="/contact" className={cn(buttonVariants({ size: "lg" }), "h-12 bg-forest px-5 text-base font-bold text-white hover:bg-forest/90")}>
+        <MessageSquareIcon aria-hidden /> Contact us
+      </Link>
+      <a href={site.phone.href} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 px-5 text-base")}>
+        <PhoneIcon aria-hidden /> {site.phone.display}
+      </a>
     </div>
   );
 }

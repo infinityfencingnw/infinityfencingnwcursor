@@ -2,13 +2,13 @@
 
 The marketing website for [Infinity Fencing NW](https://www.infinityfencingnw.com), a veteran-owned, licensed and insured fence contractor in Poulsbo, WA serving greater Kitsap County. *Nice fences. Nice people.*
 
-The home page tells the story of a fence being built as you scroll: an auger digs the post holes, the concrete truck rolls in, a flatbed delivers lifetime metal posts that get set in concrete, rails and cedar pickets go up, and a happy homeowner (and dog) celebrate the finished fence.
+The home page opens with an auto-playing cartoon of a fence being built in front of Mount Rainier and Puget Sound: an auger digs the post holes, the concrete truck rolls in, a flatbed delivers lifetime metal posts that get set in concrete, rails and cedar pickets go up, and a happy homeowner (and dog) celebrate the finished fence. It loops, pauses when off screen, has a pause button and step controls, and shows the finished fence for visitors who prefer reduced motion. Right below it is a quick instant-estimate strip, and phones get a sticky Call / Estimate / Contact bar.
 
 ## What's inside
 
 | Page | Path |
 | --- | --- |
-| Scroll-animated home page, services, FAQs and contact form | `/` |
+| Animated home page, quick estimate, services, FAQs and contact form | `/` |
 | Services overview and one page per service | `/services`, `/services/[slug]` |
 | Instant fence cost estimator (same rates as the current site) | `/estimate` |
 | Filterable project gallery with lightbox | `/gallery` |
@@ -45,6 +45,8 @@ Other scripts: `npm run build` (production build), `npm start` (serve the build)
 ## Configuration
 
 All business details (phone, email, hours, address, social links) live in `src/lib/site.ts`. Services, service areas, gallery photos, FAQs and estimator rates live alongside it in `src/lib/`.
+
+Project photos are in `public/images/projects/`. The two temporary-fence photos in `public/images/stock/` are Creative Commons images (credited on the page, with links to the source and license); swap them for your own job photos when you have some, and remove the `credit` field in `src/lib/gallery.ts`.
 
 Environment variables (all optional):
 

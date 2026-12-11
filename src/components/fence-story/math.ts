@@ -29,11 +29,11 @@ export const PICKET_COUNT = (POSTS.length - 1) * PICKETS_PER_BAY;
 export function augerState(p: number) {
   const t = seg(p, STAGES.dig[0], STAGES.dig[1]);
   const holes = POSTS.map(() => 0);
-  if (p < STAGES.dig[0]) return { x: -300, drill: 0, holes };
-  if (t >= 1) return { x: 1950, drill: 0, holes: holes.map(() => 1) };
-  if (t < 0.08) return { x: lerp(-300, POSTS[0], easeInOut(t / 0.08)), drill: 0, holes };
+  if (p < STAGES.dig[0]) return { x: -1700, drill: 0, holes };
+  if (t >= 1) return { x: 2900, drill: 0, holes: holes.map(() => 1) };
+  if (t < 0.08) return { x: lerp(-900, POSTS[0], easeOut(t / 0.08)), drill: 0, holes };
   if (t > 0.92) {
-    return { x: lerp(POSTS[6], 1950, easeIn((t - 0.92) / 0.08)), drill: 0, holes: holes.map(() => 1) };
+    return { x: lerp(POSTS[6], 2900, easeIn((t - 0.92) / 0.08)), drill: 0, holes: holes.map(() => 1) };
   }
   const f = ((t - 0.08) / 0.84) * POSTS.length;
   const k = Math.min(POSTS.length - 1, Math.floor(f));
@@ -49,10 +49,10 @@ export function augerState(p: number) {
 }
 
 export function concreteTruckX(p: number) {
-  if (p < STAGES.concrete[0]) return -500;
+  if (p < STAGES.concrete[0]) return -1900;
   const exit = seg(p, STAGES.rails[0], STAGES.rails[0] + 0.05);
-  if (exit > 0) return lerp(420, 1950, easeIn(exit));
-  return lerp(-500, 420, easeOut(seg(p, STAGES.concrete[0], STAGES.concrete[0] + 0.1)));
+  if (exit > 0) return lerp(420, 2900, easeIn(exit));
+  return lerp(-1100, 420, easeOut(seg(p, STAGES.concrete[0], STAGES.concrete[0] + 0.1)));
 }
 
 export function postsT(p: number) {
@@ -61,9 +61,9 @@ export function postsT(p: number) {
 
 export function flatbedX(p: number) {
   const t = postsT(p);
-  if (p < STAGES.posts[0]) return 1950;
-  if (t > 0.86) return lerp(560, -800, easeIn(seg(t, 0.86, 1)));
-  return lerp(1950, 560, easeOut(seg(t, 0, 0.22)));
+  if (p < STAGES.posts[0]) return 2900;
+  if (t > 0.86) return lerp(560, -2000, easeIn(seg(t, 0.86, 1)));
+  return lerp(2100, 560, easeOut(seg(t, 0, 0.22)));
 }
 
 export const postDrop = (p: number, k: number) => {

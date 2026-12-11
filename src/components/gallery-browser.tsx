@@ -40,7 +40,11 @@ export function GalleryBrowser() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+      <div
+        className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+        role="group"
+        aria-label="Filter projects"
+      >
         {(["all", ...Object.keys(categoryLabels)] as Filter[]).map((key) => (
           <button
             key={key}
@@ -48,7 +52,7 @@ export function GalleryBrowser() {
             aria-pressed={filter === key}
             onClick={() => setFilter(key)}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition",
+              "shrink-0 snap-start rounded-full border px-4 py-2.5 text-sm font-medium whitespace-nowrap transition",
               filter === key ? "border-forest bg-forest text-white" : "bg-card hover:bg-secondary",
             )}
           >
