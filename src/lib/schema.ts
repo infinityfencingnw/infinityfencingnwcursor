@@ -17,7 +17,7 @@ export function localBusinessSchema() {
     email: site.email,
     logo: absoluteUrl("/brand/logo-black.png"),
     image: [
-      absoluteUrl("/images/projects/cedar-privacy-fence-with-cap-backyard.webp"),
+      absoluteUrl("/images/projects/cedar-privacy-fence-trim-board.webp"),
       absoluteUrl("/images/projects/horizontal-cedar-fence-backyard-patio.webp"),
       absoluteUrl("/images/projects/custom-steel-frame-cedar-driveway-gate.webp"),
     ],

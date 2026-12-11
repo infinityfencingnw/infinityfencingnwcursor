@@ -6,6 +6,7 @@ export type Photo = {
   width: number;
   height: number;
   category: PhotoCategory;
+  credit?: { text: string; href: string };
 };
 
 export const categoryLabels: Record<PhotoCategory, string> = {
@@ -27,7 +28,7 @@ const p = (
 ): Photo => ({ src: `/images/projects/${file}.webp`, alt, width, height, category });
 
 export const photos: Photo[] = [
-  p("cedar-privacy-fence-with-cap-backyard", "Cedar privacy fence with a top cap and trim board around a green backyard lawn in Kitsap County", 1500, 841, "wood"),
+  p("cedar-privacy-fence-trim-board", "New cedar privacy fence with a top cap and trim board on metal posts beside a pool deck and lush trees", 1100, 820, "wood"),
   p("horizontal-cedar-fence-backyard-patio", "Horizontal cedar privacy fence on black metal posts behind a backyard patio with outdoor seating", 1500, 844, "horizontal"),
   p("custom-steel-frame-cedar-driveway-gate", "Large custom steel-frame driveway gate with cedar boards built and welded by Infinity Fencing NW", 1097, 609, "gates"),
   p("framed-hog-wire-fence-metal-posts-hillside", "Cedar-framed hog wire fence on lifetime metal posts running along a hillside", 1500, 1125, "farm"),
@@ -37,7 +38,7 @@ export const photos: Photo[] = [
   p("white-vinyl-privacy-fence-yard", "White vinyl privacy fence enclosing a manicured residential yard", 1500, 1125, "vinyl"),
   p("horizontal-cedar-privacy-screen-patio-pergola", "Horizontal cedar privacy screen beside a patio pergola", 1500, 929, "horizontal"),
   p("black-chain-link-fence-wooded-property-kitsap", "Black vinyl-coated chain link fence along a wooded property line in Kitsap County", 1500, 2000, "chain-link"),
-  p("cedar-privacy-fence-cap-and-trim", "Stained cedar privacy fence with cap and trim along a side yard", 1268, 928, "wood"),
+  p("cedar-privacy-fence-cap-and-trim", "Tall cedar privacy fence with cap and trim on a sunny winter day, finished face toward the yard", 1268, 928, "wood"),
   p("horizontal-cedar-driveway-gate", "Horizontal cedar driveway gate and matching fence in front of a craftsman home", 1091, 594, "gates"),
   p("framed-hog-panel-garden-fence-slope", "Framed hog panel garden fence stepping down a sloped yard", 1500, 987, "farm"),
   p("welding-custom-steel-gate-frame", "Infinity Fencing NW welder fabricating a custom steel gate frame", 611, 803, "crew"),
@@ -51,7 +52,6 @@ export const photos: Photo[] = [
   p("cedar-board-on-board-privacy-fence", "Cedar board-on-board privacy fence on metal posts", 1136, 1328, "wood"),
   p("white-vinyl-privacy-fence-long-run", "Long run of white vinyl privacy fence across a large lawn", 1179, 815, "vinyl"),
   p("horizontal-cedar-fence-roadside-install", "Horizontal cedar fence installation along a roadside property", 1500, 1125, "horizontal"),
-  p("cedar-privacy-fence-trim-board", "Cedar privacy fence with trim board along a driveway", 1100, 820, "wood"),
   p("crew-carrying-chain-link-fabric-roll", "Two crew members carrying a roll of chain link fence fabric to the job site", 1500, 1000, "crew"),
   p("black-vinyl-coated-chain-link-fence-trees", "Black vinyl-coated chain link fence between mature trees", 1500, 2000, "chain-link"),
   p("cedar-split-rail-fence-corner", "Cedar split rail fence corner beside landscaping", 1500, 862, "farm"),
@@ -61,10 +61,36 @@ export const photos: Photo[] = [
   p("cedar-privacy-fence-good-neighbor", "Cedar privacy fence with good-neighbor finish in a backyard", 1500, 990, "wood"),
 ];
 
+/** Licensed photos used to illustrate a service. Kept out of the project gallery because they are not Infinity Fencing NW jobs. */
+export const stockPhotos: Photo[] = [
+  {
+    src: "/images/stock/temporary-fence-panels-commercial-construction-site.webp",
+    alt: "Crew in high-visibility rain gear setting temporary chain link fence panels on a commercial rail construction site",
+    width: 750,
+    height: 1000,
+    category: "crew",
+    credit: {
+      text: "Photo: MTA Construction & Development, CC BY 2.0",
+      href: "https://www.flickr.com/photos/59595815@N03/15814572777",
+    },
+  },
+  {
+    src: "/images/stock/temporary-fence-panels-roadside-project.webp",
+    alt: "Temporary steel mesh fence panels on weighted stands securing a roadside works area",
+    width: 960,
+    height: 720,
+    category: "crew",
+    credit: {
+      text: "Photo: Philip Halling, CC BY-SA 2.0",
+      href: "https://commons.wikimedia.org/w/index.php?curid=155339296",
+    },
+  },
+];
+
 export function photosFor(...categories: PhotoCategory[]) {
   return photos.filter((ph) => categories.includes(ph.category));
 }
 
 export function photoBySlug(slug: string) {
-  return photos.find((ph) => ph.src.includes(`/${slug}.webp`));
+  return [...photos, ...stockPhotos].find((ph) => ph.src.endsWith(`/${slug}.webp`));
 }

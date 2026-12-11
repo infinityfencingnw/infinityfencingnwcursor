@@ -82,6 +82,7 @@ export function ServicesGrid({ headingLevel = "h2" }: { headingLevel?: "h2" | "h
                   />
                 )}
                 {s.badge && <Badge className="absolute top-3 left-3 bg-cedar text-white">{s.badge}</Badge>}
+                {photo?.credit && <PhotoCredit photo={photo} linked={false} />}
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <Heading className="text-xl font-extrabold text-forest-deep">{s.name}</Heading>
@@ -107,6 +108,18 @@ export function PhotoGrid({ photos, sizes = "(min-width: 1024px) 25vw, 50vw" }: 
         </li>
       ))}
     </ul>
+  );
+}
+
+export function PhotoCredit({ photo, linked = true }: { photo: Photo; linked?: boolean }) {
+  if (!photo.credit) return null;
+  const className = "absolute right-2 bottom-2 rounded bg-black/55 px-1.5 py-0.5 text-[10px] leading-tight text-white/90";
+  return linked ? (
+    <a href={photo.credit.href} target="_blank" rel="noopener noreferrer nofollow" className={cn(className, "hover:underline")}>
+      {photo.credit.text}
+    </a>
+  ) : (
+    <span className={className}>{photo.credit.text}</span>
   );
 }
 
@@ -201,6 +214,7 @@ export function PageHero({
         {image && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
             <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            {image.credit && <PhotoCredit photo={image} />}
           </div>
         )}
       </div>

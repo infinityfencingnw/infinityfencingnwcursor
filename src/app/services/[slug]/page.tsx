@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckIcon } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
-import { ContactStrip, EstimateCta, FaqList, PageHero, PhotoGrid, SectionHeading } from "@/components/sections";
+import { ContactStrip, EstimateCta, FaqList, PageHero, PhotoCredit, PhotoGrid, SectionHeading } from "@/components/sections";
 import { areas } from "@/lib/areas";
 import { photoBySlug, photosFor } from "@/lib/gallery";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
@@ -35,6 +36,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service) notFound();
 
   const hero = photoBySlug(service.heroPhoto);
+  const feature = service.featurePhoto ? photoBySlug(service.featurePhoto) : undefined;
   const gallery = photosFor(...service.photoCategories).filter((p) => p.src !== hero?.src).slice(0, 5);
   const crumbs = [
     { name: "Home", path: "/" },
@@ -65,6 +67,15 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           {service.intro.map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>
           ))}
+          {feature && (
+            <figure>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+                <Image src={feature.src} alt={feature.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                <PhotoCredit photo={feature} />
+              </div>
+              <figcaption className="mt-2 text-sm text-muted-foreground">{feature.alt}.</figcaption>
+            </figure>
+          )}
           {service.styles && (
             <>
               <h3 className="pt-4 text-2xl font-extrabold text-forest-deep">Styles we build</h3>

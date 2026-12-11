@@ -8,7 +8,7 @@ import { EstimateCta, FaqList, PhotoGrid, SectionHeading, ServicesGrid, TrustBar
 import { buttonVariants } from "@/components/ui/button";
 import { areas } from "@/lib/areas";
 import { generalFaqs } from "@/lib/faqs";
-import { photoBySlug, photos } from "@/lib/gallery";
+import { photoBySlug } from "@/lib/gallery";
 import { faqSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ export default function HomePage() {
   const metalPost = photoBySlug("horizontal-cedar-fence-backyard-patio")!;
   const crew = photoBySlug("power-auger-digging-fence-post-holes")!;
   const featured = [
-    "cedar-privacy-fence-with-cap-backyard",
+    "cedar-privacy-fence-trim-board",
     "custom-steel-frame-cedar-driveway-gate",
     "black-aluminum-horizontal-slat-privacy-fence",
     "framed-hog-panel-garden-fence-slope",
@@ -27,7 +27,7 @@ export default function HomePage() {
     "black-vinyl-coated-chain-link-fence-trees",
     "cedar-board-on-board-privacy-fence",
   ]
-    .map((s) => photos.find((p) => p.src.includes(s))!)
+    .map((s) => photoBySlug(s)!)
     .filter(Boolean);
 
   return (

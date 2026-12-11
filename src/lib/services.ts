@@ -15,6 +15,7 @@ export type Service = {
   idealFor: string[];
   photoCategories: PhotoCategory[];
   heroPhoto: string;
+  featurePhoto?: string;
   faqs: { q: string; a: string }[];
 };
 
@@ -52,7 +53,7 @@ export const services: Service[] = [
     ],
     idealFor: ["Backyard privacy", "Keeping pets and kids in", "Garden and deer fencing", "Boosting curb appeal"],
     photoCategories: ["wood", "horizontal", "farm", "gates"],
-    heroPhoto: "cedar-privacy-fence-with-cap-backyard",
+    heroPhoto: "cedar-privacy-fence-trim-board",
     faqs: [
       {
         q: "Why put a wood fence on metal posts?",
@@ -218,7 +219,8 @@ export const services: Service[] = [
     ],
     idealFor: ["Construction sites", "Festivals and events", "Storm damage and emergencies", "Vacant property"],
     photoCategories: ["crew", "chain-link"],
-    heroPhoto: "crew-installing-chain-link-fence-woods",
+    heroPhoto: "temporary-fence-panels-commercial-construction-site",
+    featurePhoto: "temporary-fence-panels-roadside-project",
     faqs: [
       {
         q: "How fast can temporary fencing be installed?",
