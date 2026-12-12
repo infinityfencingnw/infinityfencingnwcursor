@@ -11,7 +11,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = pageMeta({
   title: "Fence Contractor Service Areas | Olympic & Kitsap Peninsula",
   description:
-    "Infinity Fencing NW builds fences in Poulsbo, Sequim, Silverdale, Bremerton, Bainbridge Island, Port Orchard and across Kitsap, Clallam, Jefferson, Mason and Pierce Counties.",
+    "Infinity Fencing NW builds fences in Poulsbo, Silverdale, Bremerton, Bainbridge Island, Port Orchard, Kingston, Indianola, Keyport, Manchester, Olalla, Sequim and across Kitsap, Clallam, Jefferson, Mason and Pierce Counties.",
   path: "/service-areas",
 });
 

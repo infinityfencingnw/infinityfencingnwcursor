@@ -32,7 +32,8 @@ export default function GalleryPage() {
             image: photos.map((p) => ({
               "@type": "ImageObject",
               contentUrl: absoluteUrl(p.src),
-              description: p.alt,
+              name: p.caption ?? p.alt,
+              description: [p.alt, p.fenceType, p.area, p.problemSolved].filter(Boolean).join(". "),
               width: p.width,
               height: p.height,
             })),

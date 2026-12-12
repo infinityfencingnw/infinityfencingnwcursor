@@ -20,18 +20,30 @@ const crumbs = [
 ];
 
 export default function ContactPage() {
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Infinity Fencing NW, Poulsbo, WA 98370")}`;
+  const mapsUrl = site.mapsUrl;
   return (
     <>
-      <JsonLd data={[breadcrumbSchema(crumbs), { "@context": "https://schema.org", "@type": "ContactPage", name: "Contact Infinity Fencing NW", url: `${site.url}/contact` }]} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(crumbs),
+          {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            name: `Contact ${site.legalName}`,
+            url: `${site.url}/contact`,
+            mainEntity: { "@id": `${site.url}/#business` },
+          },
+        ]}
+      />
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[2fr_3fr]">
         <div>
           <Breadcrumbs items={crumbs} />
           <div className="mt-6">
             <SectionHeading as="h1" eyebrow="Contact us" title="Get in touch with us">
               <p>
-                We invite you to reach out for any inquiries regarding our professional fencing and construction
-                services. Expect a prompt response as we address your needs with utmost care.
+                Reach {site.legalName} (DBA {site.name}) for residential, commercial, security or temporary fencing
+                across Kitsap County and the Olympic Peninsula. Call, email or send project details—we respond promptly
+                during {site.hours.display.toLowerCase()}.
               </p>
             </SectionHeading>
           </div>
@@ -61,8 +73,14 @@ export default function ContactPage() {
               <MapPinIcon className="mt-1 size-5 text-cedar" aria-hidden />
               <div>
                 <p className="text-sm text-muted-foreground">Based in</p>
-                <p className="text-lg font-semibold text-forest-deep">Poulsbo, WA 98370</p>
-                <p className="text-sm text-muted-foreground">Serving Kitsap, Clallam, Jefferson, Mason &amp; Pierce Counties</p>
+                <p className="text-lg font-semibold text-forest-deep">
+                  {site.address.street}
+                  <br />
+                  {site.address.city}, {site.address.region} {site.address.postalCode}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Serving Kitsap, Clallam, Jefferson, Mason &amp; Pierce Counties
+                </p>
                 <a href={mapsUrl} target="_blank" rel="noopener" className="text-sm font-semibold text-cedar underline underline-offset-2">
                   Find us on Google Maps
                 </a>

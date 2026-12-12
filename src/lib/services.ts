@@ -34,7 +34,7 @@ export const services: Service[] = [
     intro: [
       "Enjoy the classic beauty of wood fencing reinforced with lifetime metal posts for superior strength and stability. Any wood fence style can be expertly crafted on lifetime metal posts, delivering the timeless beauty of wood with uncompromising strength and enduring structural integrity.",
       "In the Pacific Northwest, the post is where a wood fence usually gives up first. Constant moisture rots wood posts at the ground line, and winter wind storms push them over. Setting your cedar fence on galvanized steel posts in concrete removes that weak point, so the fence you love stays straight for years.",
-      "We also install traditional wood posts upon request, giving you flexible options to match your preference and budget.",
+      "Choose traditional cedar privacy, board-on-board, horizontal privacy, framed hog panel / hog wire for gardens and deer, picket or split rail. Horizontal privacy and framed hog panel are especially popular on modern Kitsap homes and wooded acreage. We also install traditional wood posts upon request to match preference and budget.",
     ],
     highlights: [
       { title: "Lifetime metal posts", body: "Galvanized steel posts set in concrete won't rot, warp or snap in a wind storm." },
@@ -65,7 +65,11 @@ export const services: Service[] = [
       },
       {
         q: "What does a cedar privacy fence cost?",
-        a: "Our online estimator uses a typical range of roughly $25–$45 per linear foot for a cedar privacy fence and $30–$50 for horizontal privacy, adjusted for height and gates. Your official quote comes after a site visit.",
+        a: "Our online estimator uses a typical range of roughly $25–$45 per linear foot for a cedar privacy fence and $30–$50 for horizontal privacy, adjusted for height and gates. Framed hog panel typically runs about $50–$70 per foot. Your official quote comes after a site visit.",
+      },
+      {
+        q: "Do you build horizontal privacy and framed hog panel fences?",
+        a: "Yes. Horizontal cedar privacy and framed hog panel / hog wire are part of our wood-on-metal-posts specialty—ideal for modern yards, deer control and gardens across Kitsap County.",
       },
     ],
   },

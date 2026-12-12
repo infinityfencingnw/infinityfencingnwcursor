@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs } from "@/components/sections";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
@@ -9,10 +11,16 @@ export const metadata: Metadata = pageMeta({
   path: "/privacy-policy",
 });
 
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Privacy policy", path: "/privacy-policy" },
+];
+
 export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Privacy policy", path: "/privacy-policy" }]} />
+      <JsonLd data={breadcrumbSchema(crumbs)} />
+      <Breadcrumbs items={crumbs} />
       <h1 className="mt-6 text-4xl font-black text-forest-deep">Privacy Policy</h1>
       <p className="mt-2 text-muted-foreground">Effective Date: September 14, 2026</p>
       <div className="mt-8 space-y-6 text-base leading-relaxed [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:text-forest-deep [&_ul]:list-disc [&_ul]:pl-6">

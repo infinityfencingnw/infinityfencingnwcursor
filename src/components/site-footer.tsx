@@ -20,7 +20,8 @@ export function SiteFooter() {
           />
           <p className="font-heading text-lg font-semibold text-white">{site.tagline}</p>
           <p className="text-sm">
-            Your local, licensed and insured fence contractor. Veteran owned and operated in Poulsbo, WA.
+            {site.legalName} (DBA {site.name}). Your local, licensed and insured fence contractor. Veteran owned and
+            operated in Poulsbo, WA.
           </p>
           <div className="flex gap-3">
             <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Infinity Fencing NW on Instagram" className="rounded-full bg-white/10 p-2.5 transition hover:bg-cedar">
@@ -48,6 +49,21 @@ export function SiteFooter() {
             <li>
               <Link href="/estimate" className="hover:text-cedar-light">
                 Instant fence estimate
+              </Link>
+            </li>
+            <li>
+              <Link href="/pricing" className="hover:text-cedar-light">
+                Fence pricing
+              </Link>
+            </li>
+            <li>
+              <Link href="/guides/fence-materials" className="hover:text-cedar-light">
+                Materials comparison
+              </Link>
+            </li>
+            <li>
+              <Link href="/faq" className="hover:text-cedar-light">
+                FAQs
               </Link>
             </li>
           </ul>
@@ -80,6 +96,8 @@ export function SiteFooter() {
           <p className="flex items-start gap-2">
             <MapPinIcon className="mt-0.5 size-4 text-cedar-light" aria-hidden />
             <span>
+              {site.address.street}
+              <br />
               {site.address.city}, {site.address.region} {site.address.postalCode}
               <br />
               Serving greater {site.region}
@@ -88,14 +106,24 @@ export function SiteFooter() {
           <p className="flex items-center gap-2">
             <ShieldCheckIcon className="size-4 text-cedar-light" aria-hidden /> Licensed, insured &amp; veteran owned
           </p>
+          <p className="text-xs text-white/50">WA L&amp;I {site.license.number}</p>
         </address>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© {site.name}. Nice fences. Nice people.</p>
-          <nav aria-label="Legal" className="flex gap-4">
-            <Link href="/privacy-policy" className="hover:text-white">Privacy policy</Link>
-            <Link href="/contact" className="hover:text-white">Contact</Link>
+          <p>
+            © {site.legalName}. {site.tagline}
+          </p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-4">
+            <Link href="/privacy-policy" className="hover:text-white">
+              Privacy policy
+            </Link>
+            <Link href="/faq" className="hover:text-white">
+              FAQ
+            </Link>
+            <Link href="/contact" className="hover:text-white">
+              Contact
+            </Link>
           </nav>
         </div>
       </div>

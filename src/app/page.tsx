@@ -71,7 +71,15 @@ export default function HomePage() {
           </div>
           <div className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
-              <Image src={metalPost.src} alt={metalPost.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image
+                src={metalPost.src}
+                alt={metalPost.alt}
+                fill
+                priority
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
             </div>
             <div className="absolute -bottom-8 -left-4 hidden w-44 overflow-hidden rounded-2xl border-4 border-background shadow-xl sm:block">
               <Image src={crew.src} alt={crew.alt} width={crew.width} height={crew.height} sizes="176px" className="aspect-[3/4] object-cover" />
@@ -129,6 +137,43 @@ export default function HomePage() {
       </section>
 
       <EstimateCta />
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <div className="grid gap-8 rounded-3xl border bg-card p-6 sm:p-10 lg:grid-cols-2">
+          <SectionHeading eyebrow="Plan your budget" title="Online estimate vs. on-site quote">
+            <p>
+              The Online Estimator gives a fast ballpark by style, height and footage. An on-site walk-through
+              finalizes slope, soil, gates and 811 utility locates. Compare materials or read full pricing details.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/pricing" className={cn(buttonVariants({ size: "lg" }), "h-11 px-5 text-base")}>
+                Fence pricing
+              </Link>
+              <Link
+                href="/guides/fence-materials"
+                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5 text-base")}
+              >
+                Materials comparison
+              </Link>
+              <Link href="/faq" className="inline-flex items-center font-semibold text-cedar underline underline-offset-4">
+                Read FAQs →
+              </Link>
+            </div>
+          </SectionHeading>
+          <ul className="grid gap-3 self-center text-sm sm:grid-cols-2">
+            {[
+              "Chain link ≈ $15–$25 / ft",
+              "Cedar privacy ≈ $25–$45 / ft",
+              "Vinyl / PVC ≈ $35–$60 / ft",
+              "Composite ≈ $50–$85 / ft",
+            ].map((t) => (
+              <li key={t} className="rounded-xl border bg-secondary/40 px-4 py-3 font-medium text-forest-deep">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">

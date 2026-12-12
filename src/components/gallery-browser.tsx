@@ -64,21 +64,34 @@ export function GalleryBrowser() {
       <ul className="mt-8 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
         {list.map((ph, i) => (
           <li key={ph.src} className="mb-3 break-inside-avoid sm:mb-4">
-            <button
-              type="button"
-              onClick={() => setIndex(i)}
-              className="group block w-full overflow-hidden rounded-xl bg-muted focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none"
-            >
-              <Image
-                src={ph.src}
-                alt={ph.alt}
-                width={ph.width}
-                height={ph.height}
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                className="h-auto w-full transition duration-500 group-hover:scale-105"
-              />
-              <span className="sr-only">Open larger photo</span>
-            </button>
+            <figure>
+              <button
+                type="button"
+                onClick={() => setIndex(i)}
+                className="group block w-full overflow-hidden rounded-xl bg-muted focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none"
+              >
+                <Image
+                  src={ph.src}
+                  alt={ph.alt}
+                  width={ph.width}
+                  height={ph.height}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  className="h-auto w-full transition duration-500 group-hover:scale-105"
+                />
+                <span className="sr-only">Open larger photo: {ph.caption ?? ph.alt}</span>
+              </button>
+              {(ph.caption || ph.fenceType || ph.area) && (
+                <figcaption className="mt-2 px-0.5 text-xs leading-snug text-muted-foreground">
+                  <span className="font-medium text-foreground/80">{ph.caption ?? ph.alt}</span>
+                  {(ph.fenceType || ph.area || ph.problemSolved) && (
+                    <span className="mt-0.5 block">
+                      {[ph.fenceType, ph.heightNote, ph.area].filter(Boolean).join(" · ")}
+                      {ph.problemSolved ? ` — ${ph.problemSolved}` : ""}
+                    </span>
+                  )}
+                </figcaption>
+              )}
+            </figure>
           </li>
         ))}
       </ul>
@@ -95,7 +108,14 @@ export function GalleryBrowser() {
                 <Button variant="ghost" size="icon-lg" onClick={() => step(-1)} aria-label="Previous photo" className="text-white hover:bg-white/10 hover:text-white">
                   <ChevronLeftIcon />
                 </Button>
-                <p className="text-center text-sm text-white/80">{current.alt}</p>
+                <p className="max-w-2xl text-center text-sm text-white/80">
+                  {current.caption ?? current.alt}
+                  {current.fenceType || current.area ? (
+                    <span className="mt-1 block text-xs text-white/60">
+                      {[current.fenceType, current.heightNote, current.area, current.problemSolved].filter(Boolean).join(" · ")}
+                    </span>
+                  ) : null}
+                </p>
                 <Button variant="ghost" size="icon-lg" onClick={() => step(1)} aria-label="Next photo" className="text-white hover:bg-white/10 hover:text-white">
                   <ChevronRightIcon />
                 </Button>

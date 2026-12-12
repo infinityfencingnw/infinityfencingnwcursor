@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Preferred URL convention: no trailing slash (matches canonicals / sitemap).
+  trailingSlash: false,
   images: {
     formats: ["image/avif", "image/webp"],
   },

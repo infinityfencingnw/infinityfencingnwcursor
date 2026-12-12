@@ -1,16 +1,24 @@
-# Infinity Fencing NW
+# Infinity Fencing North West LLC (Infinity Fencing NW)
 
 > Veteran-owned, licensed and insured fence contractor based in Poulsbo, WA, serving the Olympic and Kitsap Peninsula. Motto: "Nice fences. Nice people."
 
-- Phone: 360.200.1005
+- Legal name: Infinity Fencing North West LLC
+- DBA / brand: Infinity Fencing NW
+- Phone: +1-360-200-1005 (360.200.1005)
 - Email: build@infinityfencingnw.com
-- Hours: Daily 8am – 6pm
-- Based in: Poulsbo, WA 98370
-- Service area: Poulsbo, Sequim, Silverdale, Bremerton, Bainbridge Island, Port Orchard, Kingston, Suquamish, Hansville; Kitsap, Clallam, Jefferson, Mason and Pierce Counties
+- Hours: Daily 8:00–18:00 (Mo–Su)
+- Address: 615 NE State Highway 308, Poulsbo, WA 98370
+- WA L&I contractor registration: INFINFN764OO
+- Website: https://www.infinityfencingnw.com
+- Social: Instagram, TikTok, YouTube @InfinityFencingNW
+
+## Service area
+
+Poulsbo, Silverdale, Bremerton, Bainbridge Island, Port Orchard, Kingston, Suquamish, Hansville, Indianola, Keyport, Manchester, Olalla, Sequim; Kitsap, Clallam, Jefferson, Mason and Pierce Counties (including Port Angeles, Port Townsend, Gig Harbor, Shelton, Belfair and nearby communities).
 
 ## Services
 
-- [Wood fencing on lifetime metal posts](https://www.infinityfencingnw.com/services/wood-fencing-metal-posts): our specialty. Cedar privacy, picket, horizontal, hog wire and split rail fences on galvanized steel posts; wood posts on request.
+- [Wood fencing on lifetime metal posts](https://www.infinityfencingnw.com/services/wood-fencing-metal-posts): specialty. Cedar privacy, picket, horizontal privacy, framed hog panel / hog wire and split rail on galvanized steel posts; wood posts on request.
 - [Chain link fencing](https://www.infinityfencingnw.com/services/chain-link-fencing): galvanized or black vinyl-coated, residential and commercial.
 - [Vinyl, PVC & composite fencing](https://www.infinityfencingnw.com/services/vinyl-composite-fencing): low maintenance, plus ornamental aluminum.
 - [Security fencing](https://www.infinityfencingnw.com/services/security-fencing): high-strength fencing and custom welded gates.
@@ -20,11 +28,33 @@
 
 ## Pricing (typical per linear foot, before height and gate adjustments)
 
-Chain link $15–$25 · Cedar privacy $25–$45 · Horizontal privacy $30–$50 · Framed hog panel $50–$70 · Vinyl/PVC $35–$60 · Ornamental aluminum $40–$70 · Composite $50–$85. 6 ft ≈ 1.2× and 8 ft ≈ 1.4× the 4 ft price; about $300 per gate. Final pricing after site inspection.
+Chain link $15–$25 · Cedar privacy $25–$45 · Horizontal privacy $30–$50 · Framed hog panel $50–$70 · Vinyl/PVC $35–$60 · Ornamental aluminum $40–$70 · Composite $50–$85.
 
-## Pages
+Height: 6 ft ≈ 1.2× and 8 ft ≈ 1.4× the 4 ft price; about $300 per gate in the Online Estimator. Final pricing after site inspection (grade/slope, soil/rock, underground utilities via 811, custom gates).
 
+## Online Estimator vs on-site quote
+
+- Online Estimator (`/estimate`): instant ballpark by style, height, footage and gates for planning.
+- On-site walk-through: exact quote after checking slope, soil, access, HOA notes and utility locates.
+- Pricing explainer: https://www.infinityfencingnw.com/pricing
+- Materials comparison: https://www.infinityfencingnw.com/guides/fence-materials
+- FAQ hub: https://www.infinityfencingnw.com/faq
+
+## Best materials (quick answers)
+
+- Privacy / pets: cedar privacy or board-on-board on metal posts; vinyl privacy.
+- Wind / coastal / wet PNW soil: lifetime metal posts in concrete; galvanized or vinyl-coated metals.
+- Low maintenance: vinyl, composite, ornamental aluminum.
+- Deer / gardens: framed hog panel.
+- Budget / large lots / dogs: chain link (black vinyl-coated blends into trees).
+- Commercial / temporary security: security chain link or temporary panels; automated gates available.
+
+## Key pages
+
+- [Home](https://www.infinityfencingnw.com/)
 - [Instant fence estimate](https://www.infinityfencingnw.com/estimate)
+- [Pricing](https://www.infinityfencingnw.com/pricing)
 - [Project gallery](https://www.infinityfencingnw.com/gallery)
 - [Service areas](https://www.infinityfencingnw.com/service-areas)
+- [FAQ](https://www.infinityfencingnw.com/faq)
 - [Contact](https://www.infinityfencingnw.com/contact)

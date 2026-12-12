@@ -17,16 +17,16 @@ The home page opens with an auto-playing cartoon of a fence being built in front
 
 Built with Next.js (App Router, TypeScript), Tailwind CSS and shadcn/ui. Every page is statically prerendered.
 
-### SEO features
+### SEO / Local SEO / AI search (AEO) features
 
-- Unique title, meta description, canonical URL, Open Graph and Twitter tags on every page
-- Structured data (JSON-LD): `HomeAndConstructionBusiness`/`GeneralContractor` with address, geo, hours, service area, services and social profiles; `WebSite`; `Service`; `FAQPage`; `BreadcrumbList`; `ImageGallery`
-- Generated `sitemap.xml` (with image entries), `robots.txt`, web manifest, favicons and a branded social share image
-- Local landing pages for each service and each city, cross-linked for internal link equity
-- Permanent redirects from the old Squarespace URLs (`/online-estimator`, `/privacypolicy`, `/cart`) so existing Google rankings and links carry over
-- Descriptive image file names and alt text, AVIF/WebP image optimization, long-lived image caching
-- FAQ answers are in the HTML even when collapsed so search engines can read them
-- `public/llms.txt` summary for AI search assistants
+- Unique title, meta description, canonical URL (no trailing slash), Open Graph and Twitter cards on every page
+- Structured data (JSON-LD): `HomeAndConstructionBusiness`/`GeneralContractor` (legal name Infinity Fencing North West LLC, DBA, NAP, hours Mo–Su 08:00–18:00, areaServed, knowsAbout, sameAs, WA L&I id); `WebSite`; `Service`; `FAQPage`; `BreadcrumbList`; `HowTo`; `ImageGallery`
+- Generated `sitemap.xml` with `<lastmod>`, `robots.txt` allowing major search + AI crawlers (blocks `/api/`), web manifest, favicons and branded OG image
+- Service pages, Kitsap city/county pages (incl. Indianola, Keyport, Manchester, Olalla), `/pricing`, `/faq`, `/guides/fence-materials`, gallery captions
+- Online Estimator preserved at `/estimate` with clear ballpark vs on-site quote copy
+- Permanent redirects from old Squarespace URLs (`/online-estimator`, `/privacypolicy`, `/cart`)
+- Descriptive image alts/captions, AVIF/WebP, priority/`fetchPriority` on key heroes, long-lived image caching
+- FAQ answers remain in HTML when collapsed; `public/llms.txt` for AI assistants
 - Semantic HTML, skip link, accessible navigation and reduced-motion support
 
 ## Run it locally

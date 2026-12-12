@@ -213,7 +213,15 @@ export function PageHero({
         </div>
         {image && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
-            <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
             {image.credit && <PhotoCredit photo={image} />}
           </div>
         )}
