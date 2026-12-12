@@ -87,8 +87,8 @@ function useClock(running: boolean, fps: number) {
 
 const progressAt = (time: number) => Math.min(1, (((time % CYCLE) + CYCLE) % CYCLE) / BUILD_SECONDS);
 
-function focusAt(time: number, lite: boolean) {
-  if (lite) return sceneFocus(progressAt(time));
+/** Smooth camera focus for narrow desktop only — mobile keeps a fixed camera. */
+function focusAt(time: number) {
   let sum = 0;
   const n = 6;
   for (let i = 0; i < n; i++) sum += sceneFocus(progressAt(time - i * 0.08));
@@ -117,10 +117,14 @@ export function FenceCartoon({ className }: { className?: string }) {
   const fullHero = size.h >= 640;
   const viewH = lite ? 680 : fullHero ? Math.min(1050, Math.max(FULL_H, (FULL_H * 840) / size.h)) : FULL_H;
   const viewW = Math.min(3000, Math.max(lite ? 600 : 1100, viewH * aspect));
-  const follow = viewW < 1250;
-  const focus = focusAt(time, lite);
+  /**
+   * Phones: keep the camera locked on the fence midsection so trucks/crew move
+   * through the frame (following every dig/post drop looked jerky on iOS).
+   * Narrow desktop still gently tracks the action.
+   */
+  const follow = !lite && viewW < 1250;
   const camX = follow
-    ? Math.min(1720 - viewW / 2, Math.max(-120 + viewW / 2, focus))
+    ? Math.min(1720 - viewW / 2, Math.max(-120 + viewW / 2, focusAt(time)))
     : Math.min(800, 1560 - viewW / 2);
   /** Fixed viewBox (cheaper than rewriting it every frame); pan with a transform. */
   const viewBox = `0 ${FULL_H - viewH} ${viewW.toFixed(1)} ${viewH}`;
