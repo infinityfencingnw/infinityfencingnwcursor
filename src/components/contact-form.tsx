@@ -18,6 +18,7 @@ export const projectTypes = [
   "Commercial / government",
   "Temporary fencing",
   "Custom gate",
+  "Automated gate (with electrical)",
   "Not sure yet",
 ];
 

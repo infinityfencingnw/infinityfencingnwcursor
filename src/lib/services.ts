@@ -158,8 +158,8 @@ export const services: Service[] = [
       { title: "Peace of mind", body: "Licensed, insured installation done right the first time." },
     ],
     idealFor: ["Equipment and storage yards", "Rural acreage", "Driveway entrances", "Utility and critical sites"],
-    photoCategories: ["gates", "chain-link"],
-    heroPhoto: "custom-steel-frame-cedar-driveway-gate",
+    photoCategories: ["chain-link", "gates"],
+    heroPhoto: "security-chain-link-fence-razor-wire-perimeter",
     faqs: [
       {
         q: "Do you build custom security gates?",
@@ -188,8 +188,8 @@ export const services: Service[] = [
       { title: "Licensed & insured", body: "Fully licensed and insured for commercial and public work." },
     ],
     idealFor: ["Businesses and HOAs", "Government and municipal sites", "Multifamily properties", "Schools and parks"],
-    photoCategories: ["chain-link", "horizontal", "crew"],
-    heroPhoto: "horizontal-cedar-fence-roadside-install",
+    photoCategories: ["chain-link", "crew"],
+    heroPhoto: "commercial-security-fence-installation-crew",
     faqs: [
       {
         q: "Do you work on government projects?",
@@ -219,12 +219,48 @@ export const services: Service[] = [
     ],
     idealFor: ["Construction sites", "Festivals and events", "Storm damage and emergencies", "Vacant property"],
     photoCategories: ["crew", "chain-link"],
-    heroPhoto: "temporary-fence-panels-commercial-construction-site",
-    featurePhoto: "temporary-fence-panels-roadside-project",
+    heroPhoto: "temporary-fence-panels-roadside-project",
+    featurePhoto: "temporary-fence-panels-commercial-construction-site",
     faqs: [
       {
         q: "How fast can temporary fencing be installed?",
         a: "Temporary fencing is designed for quick installation. Call 360.200.1005 with your site details and timeline and we'll tell you how soon we can be there.",
+      },
+    ],
+  },
+  {
+    slug: "automated-gates",
+    name: "Automated Gates",
+    shortName: "Automated Gates",
+    h1: "Automated Gate Installation in Kitsap County",
+    metaTitle: "Automated Gate Installation | Infinity Fencing NW",
+    metaDescription:
+      "Complete automated driveway gate installation including operators, electrical and access controls. Swing and sliding gates for homes and businesses. Call 360.200.1005.",
+    summary:
+      "Complete automated gate systems—gate, operator, electrical and access controls—installed as one finished job.",
+    badge: "New",
+    intro: [
+      "We install automated gates as a complete service: the gate itself, the operator, the electrical work and the access controls, so you open your driveway from the car, house or phone without juggling separate contractors.",
+      "Choose a swing or sliding gate in steel, ornamental iron or wood-clad steel. We size the operator to your gate, run power and controls the right way, and leave you with a safe, tested system that fits your property.",
+    ],
+    highlights: [
+      { title: "Complete install", body: "Gate, operator, electrical and access controls handled by one crew." },
+      { title: "Swing or sliding", body: "We match the style and hardware to your driveway, grade and space." },
+      { title: "Access your way", body: "Remotes, keypads, intercoms, phone apps and exit loops available." },
+      { title: "Safety first", body: "Photo eyes, safety edges and proper grounding for peace of mind." },
+    ],
+    styles: ["Automated swing gates", "Automated sliding gates", "Ornamental and wood-clad gates", "Commercial access gates"],
+    idealFor: ["Residential driveways", "Estate and acreage entrances", "Business and HOA entries", "Upgrading a manual gate"],
+    photoCategories: ["gates"],
+    heroPhoto: "automated-ornamental-sliding-driveway-gate",
+    faqs: [
+      {
+        q: "Do you handle the electrical work for automated gates?",
+        a: "Yes. Automated gates are installed as a complete service, including the operator and electrical so the system is powered, grounded and ready to use when we leave.",
+      },
+      {
+        q: "Can you automate an existing gate?",
+        a: "Often, yes. We'll inspect your gate, posts and power options and tell you whether a new operator will work or whether a new gate is the better path.",
       },
     ],
   },

@@ -64,14 +64,25 @@ export const photos: Photo[] = [
 /** Licensed photos used to illustrate a service. Kept out of the project gallery because they are not Infinity Fencing NW jobs. */
 export const stockPhotos: Photo[] = [
   {
-    src: "/images/stock/temporary-fence-panels-commercial-construction-site.webp",
-    alt: "Crew in high-visibility rain gear setting temporary chain link fence panels on a commercial rail construction site",
-    width: 750,
-    height: 1000,
+    src: "/images/stock/security-chain-link-fence-razor-wire-perimeter.webp",
+    alt: "High-security chain link perimeter fence topped with coiled razor wire under a clear sky",
+    width: 1024,
+    height: 768,
+    category: "chain-link",
+    credit: {
+      text: "Photo: JobsForFelonsHub, CC BY 2.0",
+      href: "https://www.flickr.com/photos/144110575@N07/27680527171",
+    },
+  },
+  {
+    src: "/images/stock/commercial-security-fence-installation-crew.webp",
+    alt: "Crew installing a commercial chain link security fence perimeter on a large job site",
+    width: 1024,
+    height: 683,
     category: "crew",
     credit: {
-      text: "Photo: MTA Construction & Development, CC BY 2.0",
-      href: "https://www.flickr.com/photos/59595815@N03/15814572777",
+      text: "Photo: USACE Europe District, CC BY 2.0",
+      href: "https://www.flickr.com/photos/34728058@N08/13605573555",
     },
   },
   {
@@ -83,6 +94,28 @@ export const stockPhotos: Photo[] = [
     credit: {
       text: "Photo: Philip Halling, CC BY-SA 2.0",
       href: "https://commons.wikimedia.org/w/index.php?curid=155339296",
+    },
+  },
+  {
+    src: "/images/stock/temporary-fence-panels-commercial-construction-site.webp",
+    alt: "Crew in high-visibility rain gear setting temporary chain link fence panels on a commercial rail construction site",
+    width: 750,
+    height: 1000,
+    category: "crew",
+    credit: {
+      text: "Photo: MTA Construction & Development, CC BY 2.0",
+      href: "https://www.flickr.com/photos/59595815@N03/15814572777",
+    },
+  },
+  {
+    src: "/images/stock/automated-ornamental-sliding-driveway-gate.webp",
+    alt: "Black ornamental automated sliding driveway gate with brick columns at a residential entrance",
+    width: 1024,
+    height: 683,
+    category: "gates",
+    credit: {
+      text: "Photo: House Buy Fast, CC BY 2.0",
+      href: "https://www.flickr.com/photos/155627556@N07/40187088520",
     },
   },
 ];

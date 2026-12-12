@@ -16,57 +16,59 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-border/60 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2" aria-label="Infinity Fencing NW home">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="Infinity Fencing NW home">
           <Image
             src="/brand/logo-black.png"
             alt="Infinity Fencing NW logo"
-            width={520}
-            height={296}
+            width={1040}
+            height={593}
             priority
-            className="h-10 w-auto"
+            className="h-9 w-auto sm:h-10"
           />
-          <span className="hidden font-heading text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase lg:inline">
-            NW
-          </span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {nav.filter((item) => item.href !== "/contact").map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground",
-                  active && "text-foreground underline decoration-cedar decoration-2 underline-offset-8",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          {nav
+            .filter((item) => item.href !== "/contact")
+            .map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "rounded-md px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground",
+                    active && "text-foreground underline decoration-cedar decoration-2 underline-offset-8",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <a
             href={site.phone.href}
-            className={cn(buttonVariants({ size: "lg" }), "hidden h-10 bg-cedar px-4 text-white hover:bg-cedar/90 sm:inline-flex")}
+            className={cn(buttonVariants({ size: "lg" }), "h-9 bg-cedar px-3 text-white hover:bg-cedar/90 sm:h-10 sm:px-4")}
           >
             <PhoneIcon aria-hidden />
-            {site.phone.display}
+            <span className="sm:hidden">Call</span>
+            <span className="hidden sm:inline">{site.phone.display}</span>
           </a>
           <Link
             href="/contact"
-            className={cn(buttonVariants({ size: "lg" }), "hidden h-10 bg-forest px-4 text-white hover:bg-forest/90 lg:inline-flex")}
+            className={cn(buttonVariants({ size: "lg" }), "h-9 bg-forest px-3 text-white hover:bg-forest/90 sm:h-10 sm:px-4")}
           >
-            <MessageSquareIcon aria-hidden /> Contact us
+            <MessageSquareIcon aria-hidden />
+            <span className="sm:hidden">Contact</span>
+            <span className="hidden sm:inline">Contact us</span>
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
-              className={cn(buttonVariants({ variant: "outline", size: "icon-lg" }), "size-11 lg:hidden")}
+              className={cn(buttonVariants({ variant: "outline", size: "icon-lg" }), "size-9 sm:size-10 lg:hidden")}
               aria-label="Open menu"
             >
               <MenuIcon />

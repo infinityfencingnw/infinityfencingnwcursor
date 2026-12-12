@@ -14,9 +14,9 @@ export function SiteFooter() {
           <Image
             src="/brand/logo-white.png"
             alt="Infinity Fencing NW"
-            width={520}
-            height={296}
-            className="h-16 w-auto"
+            width={1040}
+            height={593}
+            className="h-14 w-auto"
           />
           <p className="font-heading text-lg font-semibold text-white">{site.tagline}</p>
           <p className="text-sm">

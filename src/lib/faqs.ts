@@ -17,7 +17,7 @@ export const generalFaqs = [
   },
   {
     q: "What types of fences do you install?",
-    a: "Wood fences on lifetime metal posts (privacy, picket, horizontal, hog wire, split rail), chain link, vinyl, PVC, composite, ornamental aluminum, security fencing, commercial and government fencing, temporary fencing and custom gates.",
+    a: "Wood fences on lifetime metal posts (privacy, picket, horizontal, hog wire, split rail), chain link, vinyl, PVC, composite, ornamental aluminum, security fencing, commercial and government fencing, temporary fencing, custom gates and automated gates with operators and electrical.",
   },
   {
     q: "What are your hours?",
