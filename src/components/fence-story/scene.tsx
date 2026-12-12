@@ -7,22 +7,21 @@ import {
   POSTS,
   STAGES,
   augerState,
+  clamp01,
   collarFill,
   concreteTruckX,
   easeOut,
   easeOutBack,
   flatbedX,
   lerp,
-  picketT,
   postDrop,
   postsT,
   railT,
   seg,
 } from "./math";
 
-const RAIL_Y = [566, 640, 712];
-const PICKET_W = 15;
-const PICKET_GAP = BAY / PICKETS_PER_BAY;
+const RAIL_Y_FULL = [566, 640, 712];
+const RAIL_Y_LITE = [580, 700];
 
 export function sceneFocus(p: number) {
   if (p < STAGES.dig[0]) return 980;
@@ -45,8 +44,14 @@ export function sceneFocus(p: number) {
   return lerp(POSTS[6], 1080, easeOut(seg(p, STAGES.happy[0], STAGES.happy[0] + 0.06)));
 }
 
-/** `p` is build progress (0..1); `t` is elapsed seconds and drives ambient motion. */
-export function FenceScene({ p, t }: { p: number; t: number }) {
+function picketProgress(p: number, i: number, count: number) {
+  const t = seg(p, STAGES.pickets[0], STAGES.pickets[1]);
+  const start = (i / Math.max(1, count)) * 0.9;
+  return clamp01((t - start) / 0.08);
+}
+
+/** `p` is build progress (0..1); `t` is elapsed seconds; `lite` drops ambient detail for phones. */
+export function FenceScene({ p, t, lite = false }: { p: number; t: number; lite?: boolean }) {
   const auger = augerState(p);
   const happy = seg(p, STAGES.happy[0], STAGES.happy[1]);
   const cleanup = 1 - seg(happy, 0, 0.25);
@@ -72,20 +77,26 @@ export function FenceScene({ p, t }: { p: number; t: number }) {
   const dogX = lerp(-500, 900, easeOut(seg(happy, 0.15, 0.55)));
   const dogHop = happy > 0.1 ? Math.abs(Math.sin(t * 8)) * 14 : 0;
 
+  const railYs = lite ? RAIL_Y_LITE : RAIL_Y_FULL;
+  const picketsPerBay = lite ? 5 : PICKETS_PER_BAY;
+  const picketCount = (POSTS.length - 1) * picketsPerBay;
+  const picketW = lite ? 28 : 15;
+  const picketGap = BAY / picketsPerBay;
+
   return (
     <>
       <SkyDefs />
       <Sky glow={happy} />
-      <Clouds offset={t * 9} />
-      <Birds t={t} />
+      <Clouds offset={t * (lite ? 5 : 9)} />
+      {!lite && <Birds t={t} />}
       <Mountains />
       <Ridges />
-      <Water t={t} />
+      <Water t={lite ? Math.floor(t) : t} lite={lite} />
       <Ferry t={t} />
-      <Mist t={t} />
+      {!lite && <Mist t={t} />}
       <NearShore />
       <Trees />
-      <Smoke t={t} />
+      {!lite && <Smoke t={t} />}
       <House />
       <Ground />
 
@@ -96,8 +107,8 @@ export function FenceScene({ p, t }: { p: number; t: number }) {
           <line x1={POSTS[0] - 30} x2={POSTS[6] + 30} y1={FENCE_BASE - 6} y2={FENCE_BASE - 6} stroke="#ff5a1f" strokeWidth={2} />
           <rect x={POSTS[0] - 34} y={FENCE_BASE - 30} width={6} height={32} fill="#d8b48a" />
           <rect x={POSTS[6] + 28} y={FENCE_BASE - 30} width={6} height={32} fill="#d8b48a" />
-          {POSTS.map((x) => (
-            <rect key={x} x={x - 2} y={FENCE_BASE - 14} width={4} height={14} fill="#ff5a1f" opacity={auger.holes[POSTS.indexOf(x)] > 0 ? 0 : 1} />
+          {POSTS.map((x, k) => (
+            <rect key={x} x={x - 2} y={FENCE_BASE - 14} width={4} height={14} fill="#ff5a1f" opacity={auger.holes[k] > 0 ? 0 : 1} />
           ))}
         </g>
       )}
@@ -142,31 +153,43 @@ export function FenceScene({ p, t }: { p: number; t: number }) {
       })}
 
       {POSTS.slice(0, -1).map((x, bay) =>
-        RAIL_Y.map((y, r) => {
-          const t = railT(p, bay, r);
-          if (t <= 0) return null;
+        railYs.map((y, r) => {
+          const rt = railT(p, bay, r);
+          if (rt <= 0) return null;
           return (
-            <rect key={`rail-${bay}-${r}`} x={x + 6} y={y} width={(BAY - 12) * easeOut(t)} height={11} rx={1.5} fill="#b06a3b" stroke="#8d5129" strokeWidth={1} />
+            <rect
+              key={`rail-${bay}-${r}`}
+              x={x + 6}
+              y={y}
+              width={(BAY - 12) * easeOut(rt)}
+              height={lite ? 13 : 11}
+              rx={1.5}
+              fill="#b06a3b"
+              stroke="#8d5129"
+              strokeWidth={1}
+            />
           );
         }),
       )}
 
       {POSTS.slice(0, -1).map((x, bay) =>
-        Array.from({ length: PICKETS_PER_BAY }, (_, j) => {
-          const i = bay * PICKETS_PER_BAY + j;
-          const t = picketT(p, i);
-          if (t <= 0) return null;
-          const px = x + j * PICKET_GAP + (PICKET_GAP - PICKET_W) / 2;
-          const dy = lerp(-70, 0, easeOutBack(t));
+        Array.from({ length: picketsPerBay }, (_, j) => {
+          const i = bay * picketsPerBay + j;
+          const pt = picketProgress(p, i, picketCount);
+          if (pt <= 0) return null;
+          const px = x + j * picketGap + (picketGap - picketW) / 2;
+          const dy = lerp(-70, 0, easeOutBack(pt));
           return (
-            <g key={`picket-${i}`} transform={`translate(0 ${dy})`} opacity={Math.min(1, t * 3)}>
+            <g key={`picket-${i}`} transform={`translate(0 ${dy})`} opacity={Math.min(1, pt * 3)}>
               <path
-                d={`M${px} ${FENCE_BASE + 2} V${532} L${px + 4} ${526} H${px + PICKET_W - 4} L${px + PICKET_W} ${532} V${FENCE_BASE + 2} Z`}
+                d={`M${px} ${FENCE_BASE + 2} V${532} L${px + 4} ${526} H${px + picketW - 4} L${px + picketW} ${532} V${FENCE_BASE + 2} Z`}
                 fill={i % 3 === 0 ? "#cf8d55" : i % 3 === 1 ? "#c7844b" : "#d4955f"}
                 stroke="#9b5d2f"
                 strokeWidth={1}
               />
-              <line x1={px + 5} x2={px + 5} y1={545} y2={FENCE_BASE - 6} stroke="#b5733f" strokeWidth={1} opacity={0.6} />
+              {!lite && (
+                <line x1={px + 5} x2={px + 5} y1={545} y2={FENCE_BASE - 6} stroke="#b5733f" strokeWidth={1} opacity={0.6} />
+              )}
             </g>
           );
         }),
@@ -183,7 +206,7 @@ export function FenceScene({ p, t }: { p: number; t: number }) {
         </>
       )}
 
-      <FrontPlants />
+      {!lite && <FrontPlants />}
       <Street />
       <Flatbed x={flatbedX(p)} remaining={Math.max(0, POSTS.length - landed)} />
 
@@ -197,13 +220,15 @@ export function FenceScene({ p, t }: { p: number; t: number }) {
               We love it!
             </text>
           </g>
-          {[0, 1, 2, 3, 4].map((i) => (
+          {(lite ? [0, 2, 4] : [0, 1, 2, 3, 4]).map((i) => (
             <Star key={i} cx={homeX - 140 + i * 56} cy={540} r={22} scale={easeOutBack(seg(happy, 0.55 + i * 0.06, 0.63 + i * 0.06))} />
           ))}
         </g>
       )}
 
-      <rect x={-800} width={3200} height={900} fill="url(#fs-golden)" opacity={0.35 * seg(happy, 0, 0.5)} style={{ mixBlendMode: "soft-light" }} />
+      {!lite && (
+        <rect x={-800} width={3200} height={900} fill="url(#fs-golden)" opacity={0.35 * seg(happy, 0, 0.5)} style={{ mixBlendMode: "soft-light" }} />
+      )}
     </>
   );
 }

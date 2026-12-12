@@ -170,10 +170,10 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <div>
             <p className="mb-2 text-xs font-bold tracking-[0.2em] text-cedar-light uppercase">Service areas</p>
-            <h2 className="text-3xl font-black sm:text-4xl">Proudly serving greater Kitsap County</h2>
+            <h2 className="text-3xl font-black sm:text-4xl">Proudly serving the Olympic &amp; Kitsap Peninsula</h2>
             <p className="mt-4 text-lg text-white/80">
-              Based in Poulsbo, we build fences for homes, farms, businesses and government facilities across the
-              Kitsap Peninsula.
+              Based in Poulsbo, we build fences for homes, farms, businesses and government facilities across Kitsap,
+              Clallam, Jefferson, Mason and Pierce Counties.
             </p>
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -181,9 +181,9 @@ export default function HomePage() {
               <li key={a.slug}>
                 <Link
                   href={`/service-areas/${a.slug}`}
-                  className="flex items-center gap-2 rounded-xl bg-white/10 px-4 py-3 font-semibold transition hover:bg-cedar"
+                  className="flex items-center gap-2 rounded-xl bg-white/10 px-4 py-3 text-sm font-semibold transition hover:bg-cedar sm:text-base"
                 >
-                  <MapPinIcon className="size-4" aria-hidden /> {a.name}
+                  <MapPinIcon className="size-4 shrink-0" aria-hidden /> {a.name}
                 </Link>
               </li>
             ))}
@@ -220,7 +220,7 @@ export default function HomePage() {
                 <a href={site.phone.href} className="font-semibold underline-offset-4 hover:underline">{site.phone.display}</a>
               </li>
               <li className="flex items-center gap-3">
-                <MapPinIcon className="size-5 text-cedar" aria-hidden /> Poulsbo, WA 98370 · Serving greater Kitsap County
+                <MapPinIcon className="size-5 text-cedar" aria-hidden /> Poulsbo, WA 98370 · Serving Kitsap, Clallam, Jefferson, Mason &amp; Pierce Counties
               </li>
             </ul>
           </div>

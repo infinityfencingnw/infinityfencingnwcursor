@@ -12,6 +12,9 @@ const HOLD_SECONDS = 6;
 const CYCLE = BUILD_SECONDS + HOLD_SECONDS;
 const FADE = 0.6;
 const FULL_H = 900;
+/** Phones struggle past ~18 React+SVG frames/sec; keep desktop a bit higher. */
+const MOBILE_FPS = 18;
+const DESKTOP_FPS = 30;
 
 const reducedQuery = "(prefers-reduced-motion: reduce)";
 function subscribeReduced(cb: () => void) {
@@ -54,22 +57,27 @@ function useOnScreen(ref: React.RefObject<HTMLElement | null>) {
   return onScreen;
 }
 
-function useClock(running: boolean) {
+function useClock(running: boolean, fps: number) {
   const [time, setTime] = useState(0);
   const timeRef = useRef(0);
   useEffect(() => {
     if (!running) return;
     let raf = 0;
     let last = performance.now();
+    let lastPublish = 0;
+    const minGap = 1000 / fps;
     const tick = (now: number) => {
       timeRef.current += Math.min(0.1, (now - last) / 1000);
       last = now;
-      setTime(timeRef.current);
+      if (now - lastPublish >= minGap) {
+        lastPublish = now;
+        setTime(timeRef.current);
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [running]);
+  }, [running, fps]);
   const seek = (v: number) => {
     timeRef.current = v;
     setTime(v);
@@ -79,11 +87,11 @@ function useClock(running: boolean) {
 
 const progressAt = (time: number) => Math.min(1, (((time % CYCLE) + CYCLE) % CYCLE) / BUILD_SECONDS);
 
-/** Averages the action's position over the last moment so the camera glides between steps. */
-function smoothedFocus(time: number) {
+function focusAt(time: number, lite: boolean) {
+  if (lite) return sceneFocus(progressAt(time));
   let sum = 0;
-  const n = 10;
-  for (let i = 0; i < n; i++) sum += sceneFocus(progressAt(time - i * 0.09));
+  const n = 6;
+  for (let i = 0; i < n; i++) sum += sceneFocus(progressAt(time - i * 0.08));
   return sum / n;
 }
 
@@ -94,8 +102,9 @@ export function FenceCartoon({ className }: { className?: string }) {
   const reduced = useSyncExternalStore(subscribeReduced, getReduced, () => false);
   const pageVisible = useSyncExternalStore(subscribeVisibility, getPageVisible, () => true);
   const [choice, setChoice] = useState<boolean | null>(null);
+  const lite = size.w < 760;
   const wantsPlay = choice ?? !reduced;
-  const [clock, seek] = useClock(wantsPlay && onScreen && pageVisible);
+  const [clock, seek] = useClock(wantsPlay && onScreen && pageVisible, lite ? MOBILE_FPS : DESKTOP_FPS);
 
   const time = reduced && choice === null ? BUILD_SECONDS : clock;
   const local = time % CYCLE;
@@ -104,20 +113,24 @@ export function FenceCartoon({ className }: { className?: string }) {
   const fadeOut = local > CYCLE - FADE ? (local - (CYCLE - FADE)) / FADE : 0;
   const veil = Math.max(fade, fadeOut);
 
-  const aspect = size.w / size.h;
-  const zoomed = size.w < 760;
+  const aspect = size.w / Math.max(1, size.h);
   const fullHero = size.h >= 640;
-  const viewH = zoomed ? 680 : fullHero ? Math.min(1050, Math.max(FULL_H, (FULL_H * 840) / size.h)) : FULL_H;
-  const viewW = Math.min(3000, Math.max(zoomed ? 600 : 1100, viewH * aspect));
+  const viewH = lite ? 680 : fullHero ? Math.min(1050, Math.max(FULL_H, (FULL_H * 840) / size.h)) : FULL_H;
+  const viewW = Math.min(3000, Math.max(lite ? 600 : 1100, viewH * aspect));
   const follow = viewW < 1250;
-  const camX = follow ? Math.min(1720 - viewW / 2, Math.max(-120 + viewW / 2, smoothedFocus(time))) : Math.min(800, 1560 - viewW / 2);
-  const viewBox = `${(camX - viewW / 2).toFixed(1)} ${FULL_H - viewH} ${viewW.toFixed(1)} ${viewH}`;
+  const focus = focusAt(time, lite);
+  const camX = follow
+    ? Math.min(1720 - viewW / 2, Math.max(-120 + viewW / 2, focus))
+    : Math.min(800, 1560 - viewW / 2);
+  /** Fixed viewBox (cheaper than rewriting it every frame); pan with a transform. */
+  const viewBox = `0 ${FULL_H - viewH} ${viewW.toFixed(1)} ${viewH}`;
+  const panX = viewW / 2 - camX;
 
   const active = Math.max(0, buildSteps.findLastIndex((s) => p >= s.stage[0]));
   const caption = p < STAGES.dig[0] ? "Marking your fence line" : buildSteps[active].caption;
 
   return (
-    <div ref={stageRef} className={cn("overflow-hidden bg-[#a8cbdd]", className)}>
+    <div ref={stageRef} className={cn("overflow-hidden bg-[#a8cbdd] [contain:strict]", className)}>
       <svg
         viewBox={viewBox}
         preserveAspectRatio="xMidYMax slice"
@@ -125,8 +138,10 @@ export function FenceCartoon({ className }: { className?: string }) {
         role="img"
         aria-label="Animated cartoon of the Infinity Fencing NW crew building a cedar fence in front of Mount Rainier and Puget Sound: an auger digs post holes, a concrete truck pours footings, a flatbed delivers metal posts, rails and cedar pickets go up, and a happy homeowner and dog celebrate."
       >
-        <FenceScene p={p} t={time} />
-        {veil > 0 && <rect x={-800} y={0} width={3200} height={900} fill="#eef1e8" opacity={veil} />}
+        <g transform={`translate(${panX.toFixed(1)} 0)`}>
+          <FenceScene p={p} t={time} lite={lite} />
+          {veil > 0 && <rect x={-800} y={0} width={3200} height={900} fill="#eef1e8" opacity={veil} />}
+        </g>
       </svg>
 
       <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/45 to-transparent px-3 pt-10 pb-2.5 sm:px-5 sm:pb-4">

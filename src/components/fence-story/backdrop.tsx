@@ -162,12 +162,13 @@ export const Ridges = memo(function Ridges() {
   );
 });
 
-export function Water({ t }: { t: number }) {
+export function Water({ t, lite = false }: { t: number; lite?: boolean }) {
+  const ripples = lite ? 8 : 26;
   return (
     <g>
       <rect x={L} y={500} width={W} height={70} fill="url(#fs-water)" />
-      {Array.from({ length: 26 }, (_, i) => {
-        const x = wrap(i * 131 + t * (6 + (i % 3) * 3), W, L);
+      {Array.from({ length: ripples }, (_, i) => {
+        const x = wrap(i * (lite ? 340 : 131) + t * (6 + (i % 3) * 3), W, L);
         const y = 506 + ((i * 37) % 40);
         return <rect key={i} x={x} y={y} width={18 + (i % 4) * 8} height={1.6} rx={1} fill="#fff" opacity={r2(0.35 + 0.25 * Math.sin(t * 1.5 + i))} />;
       })}

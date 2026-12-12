@@ -39,10 +39,10 @@ export function localBusinessSchema() {
         closes: site.hours.closes,
       },
     ],
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Kitsap County, WA" },
-      ...areas.map((a) => ({ "@type": "City", name: `${a.name}, WA` })),
-    ],
+    areaServed: areas.map((a) => ({
+      "@type": a.kind === "county" ? "AdministrativeArea" : "City",
+      name: `${a.name}, WA`,
+    })),
     knowsAbout: [
       "Fence installation",
       "Wood fences on metal posts",
@@ -110,6 +110,7 @@ export function serviceSchema(opts: {
   path: string;
   image?: string;
   areaName?: string;
+  areaKind?: "city" | "county";
 }) {
   return {
     "@context": "https://schema.org",
@@ -121,7 +122,12 @@ export function serviceSchema(opts: {
     image: opts.image ? absoluteUrl(opts.image) : undefined,
     provider: { "@id": businessId },
     areaServed: opts.areaName
-      ? { "@type": "City", name: opts.areaName }
-      : { "@type": "AdministrativeArea", name: "Kitsap County, WA" },
+      ? {
+          "@type": opts.areaKind === "county" ? "AdministrativeArea" : "City",
+          name: opts.areaName,
+        }
+      : areas
+          .filter((a) => a.kind === "county")
+          .map((a) => ({ "@type": "AdministrativeArea", name: `${a.name}, WA` })),
   };
 }

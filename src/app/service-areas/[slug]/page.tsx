@@ -38,7 +38,10 @@ export default async function AreaPage({ params }: PageProps<"/service-areas/[sl
     { name: "Service areas", path: "/service-areas" },
     { name: area.name, path: `/service-areas/${area.slug}` },
   ];
-  const nearby = areas.filter((a) => a.slug !== area.slug);
+  const nearby = [
+    ...areas.filter((a) => a.slug !== area.slug && a.county === area.county),
+    ...areas.filter((a) => a.slug !== area.slug && a.county !== area.county),
+  ];
 
   return (
     <>
@@ -50,6 +53,7 @@ export default async function AreaPage({ params }: PageProps<"/service-areas/[sl
             description: area.intro,
             path: `/service-areas/${area.slug}`,
             areaName: `${area.name}, WA`,
+            areaKind: area.kind,
           }),
         ]}
       />

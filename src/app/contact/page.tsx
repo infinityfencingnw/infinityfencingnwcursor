@@ -62,7 +62,7 @@ export default function ContactPage() {
               <div>
                 <p className="text-sm text-muted-foreground">Based in</p>
                 <p className="text-lg font-semibold text-forest-deep">Poulsbo, WA 98370</p>
-                <p className="text-sm text-muted-foreground">Serving greater Kitsap County</p>
+                <p className="text-sm text-muted-foreground">Serving Kitsap, Clallam, Jefferson, Mason &amp; Pierce Counties</p>
                 <a href={mapsUrl} target="_blank" rel="noopener" className="text-sm font-semibold text-cedar underline underline-offset-2">
                   Find us on Google Maps
                 </a>

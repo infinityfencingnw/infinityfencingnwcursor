@@ -1,7 +1,7 @@
 export const generalFaqs = [
   {
     q: "What areas do you serve?",
-    a: "We're based in Poulsbo, WA and build fences throughout greater Kitsap County, including Silverdale, Bremerton, Bainbridge Island, Port Orchard, Kingston, Suquamish and Hansville.",
+    a: "We're based in Poulsbo, WA and build fences across Kitsap County (including Silverdale, Bremerton, Bainbridge Island, Port Orchard, Kingston, Suquamish and Hansville), plus Sequim and Clallam, Jefferson, Mason and Pierce Counties.",
   },
   {
     q: "Are you licensed and insured?",

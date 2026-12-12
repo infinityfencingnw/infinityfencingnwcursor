@@ -4,7 +4,7 @@ export const site = {
   tagline: "Nice fences. Nice people.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.infinityfencingnw.com").replace(/\/$/, ""),
   description:
-    "Veteran-owned, licensed and insured fence contractor in Poulsbo, WA serving greater Kitsap County. Wood fences on lifetime metal posts, chain link, vinyl, composite, security, commercial and temporary fencing.",
+    "Veteran-owned, licensed and insured fence contractor in Poulsbo, WA serving Kitsap, Clallam, Jefferson, Mason and Pierce Counties. Wood fences on lifetime metal posts, chain link, vinyl, composite, security, commercial and temporary fencing.",
   phone: {
     display: "360.200.1005",
     href: "tel:+13602001005",

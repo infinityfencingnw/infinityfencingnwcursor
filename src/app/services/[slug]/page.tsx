@@ -107,8 +107,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </Link>
                 {i < areas.length - 1 ? ", " : ""}
               </span>
-            ))}{" "}
-            and all of Kitsap County.
+            ))}
+            .
           </p>
         </aside>
       </section>
