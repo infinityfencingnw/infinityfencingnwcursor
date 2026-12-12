@@ -1,9 +1,4 @@
-import Link from "next/link";
-import { CalculatorIcon, MessageSquareIcon, PhoneIcon } from "lucide-react";
 import { FenceCartoon } from "@/components/fence-story/fence-cartoon";
-import { buttonVariants } from "@/components/ui/button";
-import { site } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 export function HomeHero() {
   return (
@@ -27,34 +22,6 @@ export function HomeHero() {
             Wood fences on lifetime metal posts, chain link, vinyl, composite and more, built by your local Poulsbo crew.
           </p>
           <p className="mt-1.5 text-lg font-extrabold whitespace-nowrap text-cedar sm:text-xl">Nice fences. Nice people.</p>
-          <div className="mt-5 grid gap-3 sm:flex sm:flex-wrap">
-            <Link
-              href="/estimate"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-14 bg-cedar px-6 text-lg font-bold text-white shadow-lg shadow-cedar/30 hover:bg-cedar/90",
-              )}
-            >
-              <CalculatorIcon className="size-5" aria-hidden /> Get my instant estimate
-            </Link>
-            <Link
-              href="/contact"
-              className={cn(buttonVariants({ size: "lg" }), "h-14 bg-forest px-6 text-lg font-bold text-white hover:bg-forest/90")}
-            >
-              <MessageSquareIcon className="size-5" aria-hidden /> Contact us
-            </Link>
-          </div>
-          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-            <PhoneIcon className="size-4 text-cedar" aria-hidden />
-            <span>
-              Or call{" "}
-              <a href={site.phone.href} className="font-bold text-forest-deep underline-offset-4 hover:underline">
-                {site.phone.display}
-              </a>
-            </span>
-            <span aria-hidden>·</span>
-            <span>{site.hours.display}</span>
-          </p>
         </div>
       </div>
       <FenceCartoon className="relative aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto" />

@@ -2,7 +2,7 @@
 
 The marketing website for [Infinity Fencing NW](https://www.infinityfencingnw.com), a veteran-owned, licensed and insured fence contractor in Poulsbo, WA serving Kitsap, Clallam, Jefferson, Mason and Pierce Counties. *Nice fences. Nice people.*
 
-The home page opens with an auto-playing cartoon of a fence being built in front of Mount Rainier and Puget Sound: an auger digs the post holes, the concrete truck rolls in, a flatbed delivers lifetime metal posts that get set in concrete, rails and cedar pickets go up, and a happy homeowner (and dog) celebrate the finished fence. It loops, pauses when off screen, has a pause button and step controls, and shows the finished fence for visitors who prefer reduced motion. Right below it is a quick instant-estimate strip, and phones get a sticky Call / Estimate / Contact bar.
+The home page opens with an auto-playing cartoon of a fence being built in front of Mount Rainier and Puget Sound: an auger digs the post holes, the concrete truck rolls in, a flatbed delivers lifetime metal posts that get set in concrete, rails and cedar pickets go up, and a happy homeowner (and dog) celebrate the finished fence. It loops, pauses when off screen, has a pause button and step controls, and shows the finished fence for visitors who prefer reduced motion. Right below it is a quick instant-estimate strip.
 
 ## What's inside
 
